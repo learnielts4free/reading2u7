@@ -1,0 +1,828 @@
+<!DOCTYPE html>
+<html lang="vi">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Học Tiếng Anh Hệ Thống Mới - Ms Lê Hằng English</title>
+    <link href="https://fonts.googleapis.com/css2?family=Quicksand:wght@500;700;900&display=swap" rel="stylesheet">
+    <style>
+        :root {
+            --primary: #7E57C2;
+            --primary-dark: #5E35B1;
+            --secondary: #26A69A;
+            --secondary-dark: #00695C;
+            --accent: #FFCA28;
+            --correct: #66BB6A;
+            --wrong: #EF5350;
+            --card-bg: rgba(255, 255, 255, 0.95);
+        }
+
+        * {
+            box-sizing: border-box;
+            font-family: 'Quicksand', sans-serif;
+            margin: 0;
+            padding: 0;
+        }
+
+        body {
+            min-height: 100vh;
+            display: flex;
+            flex-direction: column;
+            background: linear-gradient(-45deg, #7E57C2, #26A69A, #FFCA28, #7E57C2);
+            background-size: 400% 400%;
+            animation: gradientBG 16s ease infinite;
+            position: relative;
+            overflow-x: hidden;
+        }
+
+        body::before {
+            content: "";
+            position: absolute;
+            top: 0; left: 0; width: 100%; height: 100%;
+            background-image: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='80' height='80' viewBox='0 0 100 100'%3E%3Ctext x='20' y='40' font-size='20' opacity='0.12'%3E⭐%3C/text%3E%3Ctext x='70' y='80' font-size='20' opacity='0.12'%3E📝%3C/text%3E%3C/svg%3E");
+            background-size: 120px 120px;
+            pointer-events: none;
+            z-index: 0;
+        }
+
+        @keyframes gradientBG {
+            0% { background-position: 0% 50%; }
+            50% { background-position: 100% 50%; }
+            100% { background-position: 0% 50%; }
+        }
+
+        header {
+            background: rgba(255, 255, 255, 0.97);
+            padding: 14px 28px;
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            box-shadow: 0 8px 24px rgba(0,0,0,0.12);
+            position: sticky;
+            top: 0;
+            z-index: 1000;
+            border-bottom: 3px solid rgba(0,0,0,0.04);
+        }
+
+        .brand h2 {
+            font-size: 1.2rem;
+            color: var(--primary);
+            font-weight: 900;
+        }
+        .brand p {
+            font-size: 0.85rem;
+            color: #666;
+            font-weight: 700;
+        }
+
+        .exercise-nav {
+            display: flex;
+            gap: 6px;
+            background: #F1F5F9;
+            padding: 6px;
+            border-radius: 18px;
+        }
+
+        .nav-tab {
+            padding: 10px 18px;
+            border: none;
+            background: transparent;
+            font-weight: 900;
+            color: #475569;
+            cursor: pointer;
+            border-radius: 14px;
+            transition: all 0.2s ease;
+            font-size: 0.9rem;
+        }
+
+        .nav-tab.active {
+            background: var(--primary);
+            color: white;
+            box-shadow: 0 4px 0 var(--primary-dark);
+        }
+
+        .timer-container {
+            display: flex;
+            align-items: center;
+            gap: 10px;
+        }
+
+        .btn {
+            border: none;
+            padding: 12px 22px;
+            border-radius: 18px;
+            cursor: pointer;
+            font-weight: 900;
+            font-size: 0.95rem;
+            transition: all 0.1s ease;
+            display: inline-flex;
+            align-items: center;
+            gap: 8px;
+        }
+        
+        .btn-3d-secondary {
+            background: var(--secondary);
+            color: white;
+            box-shadow: 0 5px 0 var(--secondary-dark);
+        }
+        .btn-3d-secondary:active {
+            transform: translateY(4px);
+            box-shadow: 0 1px 0 var(--secondary-dark);
+        }
+
+        .btn-3d-accent {
+            background: var(--accent);
+            color: #2D3748;
+            box-shadow: 0 5px 0 #D9A406;
+        }
+        .btn-3d-accent:active {
+            transform: translateY(4px);
+            box-shadow: 0 1px 0 #D9A406;
+        }
+
+        #timer-display {
+            font-size: 1.3rem;
+            font-weight: 900;
+            background: #1A202C;
+            color: var(--accent);
+            padding: 6px 16px;
+            border-radius: 14px;
+            border: 2px solid #2D3748;
+        }
+
+        .main-container {
+            display: flex;
+            flex: 1;
+            height: calc(100vh - 82px);
+            position: relative;
+            z-index: 1;
+        }
+
+        .split-side {
+            flex: 1;
+            overflow-y: auto;
+            padding: 26px;
+            height: 100%;
+        }
+
+        .left-side {
+            border-right: 4px dashed rgba(255,255,255,0.45);
+            background: rgba(255, 255, 255, 0.4);
+        }
+
+        .right-side {
+            background: rgba(248, 250, 252, 0.55);
+            backdrop-filter: blur(12px);
+        }
+
+        .exercise-panel {
+            display: none;
+        }
+        .exercise-panel.active {
+            display: block;
+        }
+
+        .card {
+            background: var(--card-bg);
+            border-radius: 24px;
+            padding: 26px;
+            margin-bottom: 26px;
+            box-shadow: 0 10px 30px rgba(0,0,0,0.05);
+            border: 2px solid rgba(255,255,255,0.8);
+        }
+
+        .passage-title {
+            color: var(--primary);
+            font-size: 1.25rem;
+            font-weight: 900;
+            margin-bottom: 16px;
+            border-bottom: 3px solid var(--accent);
+            padding-bottom: 6px;
+            display: inline-block;
+        }
+
+        .passage-text {
+            font-size: 1.1rem;
+            line-height: 1.95;
+            color: #1A202C;
+            text-align: justify;
+            font-weight: 500;
+        }
+
+        .interactive-blank {
+            background: #FEF3C7;
+            border: 2px dashed #D97706;
+            color: #B45309;
+            padding: 2px 12px;
+            border-radius: 10px;
+            cursor: pointer;
+            font-weight: 900;
+            font-size: 0.95rem;
+            transition: all 0.2s ease;
+            display: inline-block;
+            margin: 0 4px;
+        }
+        .interactive-blank.revealed {
+            background: #D1FAE5;
+            border: 2px solid var(--correct);
+            color: #065F46;
+            transform: scale(1.04);
+        }
+
+        .btn-translate {
+            background: white;
+            border: 2px solid #E2E8F0;
+            padding: 8px 14px;
+            border-radius: 14px;
+            font-weight: 700;
+            font-size: 0.85rem;
+            color: #4A5568;
+            margin-top: 16px;
+            cursor: pointer;
+            box-shadow: 0 3px 0 #E2E8F0;
+        }
+        .btn-translate:active {
+            transform: translateY(2px);
+            box-shadow: 0 1px 0 #E2E8F0;
+        }
+
+        .translation-box {
+            display: none;
+            margin-top: 16px;
+            padding: 18px;
+            background: #F0FDF4;
+            border-left: 5px solid var(--correct);
+            border-radius: 18px;
+            font-style: italic;
+            color: #14532D;
+            line-height: 1.75;
+            font-weight: 500;
+        }
+
+        .glossary-table {
+            width: 100%;
+            border-collapse: separate;
+            border-spacing: 0;
+            margin-top: 22px;
+            border-radius: 18px;
+            overflow: hidden;
+            border: 2px solid #E2E8F0;
+        }
+        .glossary-table th {
+            background: var(--primary);
+            color: white;
+            padding: 14px;
+            font-weight: 900;
+            text-align: left;
+        }
+        .glossary-table td {
+            background: white;
+            padding: 14px;
+            color: #334155;
+            font-weight: 700;
+            border-bottom: 1px solid #E2E8F0;
+            font-size: 0.95rem;
+        }
+        .glossary-table tr:last-child td {
+            border-bottom: none;
+        }
+        .glossary-table tr:nth-child(even) td {
+            background: #F8FAFC;
+        }
+
+        .question-block {
+            margin-bottom: 10px;
+        }
+        .question-header {
+            font-weight: 900;
+            font-size: 1.1rem;
+            color: #1E293B;
+            margin-bottom: 14px;
+            display: flex;
+            align-items: center;
+            gap: 8px;
+            line-height: 1.5;
+        }
+        .badge-ex {
+            background: #EDF2F7;
+            color: #4A5568;
+            padding: 4px 10px;
+            border-radius: 10px;
+            font-size: 0.8rem;
+            font-weight: 900;
+            white-space: nowrap;
+        }
+
+        .options-grid {
+            display: grid;
+            grid-template-columns: 1fr 1fr;
+            gap: 14px;
+        }
+
+        .option-btn {
+            background: white;
+            border: 2px solid #E2E8F0;
+            padding: 14px 18px;
+            border-radius: 20px;
+            cursor: pointer;
+            font-weight: 700;
+            font-size: 1rem;
+            text-align: left;
+            box-shadow: 0 4px 0 #E2E8F0;
+            transition: all 0.1s ease;
+            color: #2D3748;
+        }
+        .option-btn:hover {
+            transform: scale(1.02);
+            border-color: var(--primary);
+        }
+        .option-btn.correct {
+            background: #E8F5E9 !important;
+            border-color: var(--correct) !important;
+            box-shadow: 0 4px 0 var(--correct) !important;
+            color: #1B5E20 !important;
+            font-weight: 900;
+        }
+        .option-btn.wrong {
+            background: #FFEBEE !important;
+            border-color: var(--wrong) !important;
+            box-shadow: 0 4px 0 var(--wrong) !important;
+            color: #B71C1C !important;
+            animation: shake 0.35s ease;
+        }
+
+        .explanation {
+            display: none;
+            margin-top: 14px;
+            padding: 16px;
+            background: #FFFDE7;
+            border-radius: 16px;
+            border-left: 5px solid var(--accent);
+            font-size: 0.95rem;
+            line-height: 1.6;
+            color: #744210;
+            font-weight: 700;
+        }
+
+        .input-blank-ans {
+            background: #FFF;
+            border: 2px solid var(--primary);
+            padding: 6px 12px;
+            border-radius: 10px;
+            font-weight: 700;
+            color: var(--primary);
+            width: 100%;
+            margin-top: 8px;
+            outline: none;
+        }
+
+        @keyframes shake {
+            0%, 100% { transform: translateX(0); }
+            25% { transform: translateX(-6px); }
+            75% { transform: translateX(6px); }
+        }
+
+        #result-modal {
+            display: none;
+            position: fixed;
+            top: 0; left: 0; width: 100%; height: 100%;
+            background: rgba(26, 32, 44, 0.65);
+            z-index: 2000;
+            justify-content: center;
+            align-items: center;
+            backdrop-filter: blur(6px);
+        }
+        .modal-content {
+            background: white;
+            padding: 36px;
+            border-radius: 32px;
+            max-width: 550px;
+            width: 90%;
+            text-align: center;
+            box-shadow: 0 25px 60px rgba(0,0,0,0.35);
+            border: 4px solid var(--primary);
+            animation: popIn 0.4s cubic-bezier(0.175, 0.885, 0.32, 1.275);
+        }
+        @keyframes popIn {
+            from { transform: scale(0.85); opacity: 0; }
+            to { transform: scale(1); opacity: 1; }
+        }
+
+        #canvas-confetti {
+            position: fixed;
+            top: 0; left: 0; width: 100%; height: 100%;
+            pointer-events: none;
+            z-index: 9999;
+        }
+    </style>
+</head>
+<body>
+
+    <canvas id="canvas-confetti"></canvas>
+
+    <header>
+        <div class="brand">
+            <h2>Ms Lê Hằng English 👩‍🏫</h2>
+            <p>Hệ thống bài tập tương tác thông minh mới</p>
+        </div>
+
+        <div class="exercise-nav">
+            <button class="nav-tab active" onclick="switchExercise('16')">Exercise 16</button>
+            <button class="nav-tab" onclick="switchExercise('18')">Exercise 18</button>
+            <button class="nav-tab" onclick="switchExercise('19')">Exercise 19</button>
+            <button class="nav-tab" onclick="switchExercise('20')">Exercise 20</button>
+            <button class="nav-tab" onclick="switchExercise('21')">Exercise 21</button>
+        </div>
+
+        <div class="timer-container">
+            <button class="btn btn-3d-accent" id="btn-timer-toggle" onclick="toggleTimer()">BẮT ĐẦU TÍNH GIỜ</button>
+            <div id="timer-display">10:00</div>
+        </div>
+        <div>
+            <button class="btn btn-3d-secondary" onclick="submitExam()">NỘP BÀI HỆ THỐNG 🚀</button>
+        </div>
+    </header>
+
+    <div class="main-container">
+        <!-- BÊN TRÁI: VĂN BẢN GỐC AN TOÀN / ĐÃ GIẤU ĐÁP ÁN -->
+        <div class="split-side left-side">
+            
+            <!-- EXERCISE 16 -->
+            <div id="left-panel-16" class="exercise-panel active">
+                <div class="card">
+                    <h3 class="passage-title">❶ STAYING HEALTHY</h3>
+                    <p class="passage-text">
+                        Let’s take care <span class="interactive-blank" data-ans="of" onclick="revealInlineBlank(this)">[ ? ]</span> our body and mind! Eat <span class="interactive-blank" data-ans="fresh" onclick="revealInlineBlank(this)">[ ? ]</span> fruits and vegetables every day. Drink plenty of water and <span class="interactive-blank" data-ans="get" onclick="revealInlineBlank(this)">[ ? ]</span> enough sleep. Exercise often — even a short walk helps. Don’t forget to relax and smile. A healthy life is a happy life. Join us for simple tips and fun activities to stay <span class="interactive-blank" data-ans="strong" onclick="revealInlineBlank(this)">[ ? ]</span> and feel good every day. Start your healthy journey now!
+                    </p>
+                    <button class="btn-translate" onclick="toggleTranslation('trans-16-1')">Dịch nghĩa đoạn văn 🌟</button>
+                    <div class="translation-box" id="trans-16-1">
+                        Hãy chăm sóc cơ thể và tâm trí của chúng ta! Ăn trái cây và rau quả tươi mỗi ngày. Uống nhiều nước và ngủ đủ giấc. Tập thể dục thường xuyên — ngay cả một chuyến đi bộ ngắn cũng có ích. Đừng quên thư giãn và mỉm cười. Một cuộc sống khỏe mạnh là một cuộc sống hạnh phúc. Hãy tham gia cùng chúng tôi để có những mẹo đơn giản và các hoạt động vui nhộn nhằm luôn khỏe mạnh và cảm thấy tuyệt vời mỗi ngày. Bắt đầu hành trình sống khỏe ngay bây giờ!
+                    </div>
+                </div>
+                <div class="card">
+                    <h3 class="passage-title">❷ KEEP FIT, FEEL GREAT!</h3>
+                    <p class="passage-text">
+                        Do you want to stay strong and full <span class="interactive-blank" data-ans="of" onclick="revealInlineBlank(this)">[ ? ]</span> energy? It’s easy to keep fit! Do simple exercises every day like walking, running, or dancing. Eat <span class="interactive-blank" data-ans="healthy food" onclick="revealInlineBlank(this)">[ ? ]</span> and drink lots of water. Get enough sleep and relax your mind. Keeping fit helps you <span class="interactive-blank" data-ans="stay" onclick="revealInlineBlank(this)">[ ? ]</span> happy and healthy. Join our fitness club today and <span class="interactive-blank" data-ans="start" onclick="revealInlineBlank(this)">[ ? ]</span> your journey to a better, stronger you. Let’s keep fit together!
+                    </p>
+                    <button class="btn-translate" onclick="toggleTranslation('trans-16-2')">Dịch nghĩa đoạn văn 🌟</button>
+                    <div class="translation-box" id="trans-16-2">
+                        Bạn có muốn giữ cho mình luôn mạnh mẽ và tràn đầy năng lượng? Giữ vóc dáng cân đối rất dễ dàng! Hãy tập những bài thể dục đơn giản mỗi ngày như đi bộ, chạy bộ hoặc khiêu vũ. Ăn thực phẩm lành mạnh và uống nhiều nước. Ngủ đủ giấc và thư giãn tinh thần. Giữ cơ thể cân đối giúp bạn luôn hạnh phúc và khỏe mạnh. Tham gia câu lạc bộ thể hình của chúng tôi ngay hôm nay và bắt đầu hành trình hướng tới một phiên bản tốt hơn, mạnh mẽ hơn của chính bạn. Hãy cùng nhau giữ dáng nhé!
+                    </div>
+                </div>
+            </div>
+
+            <!-- EXERCISE 18 -->
+            <div id="left-panel-18" class="exercise-panel">
+                <div class="card">
+                    <h3 class="passage-title">❶ Importance of Breakfast</h3>
+                    <p class="passage-text">
+                        Breakfast is the <span class="interactive-blank" data-ans="most" onclick="revealInlineBlank(this)">[ ? ]</span> important meal of the day. It provides the nutrients your body needs for good health, the calories it needs for <span class="interactive-blank" data-ans="energy" onclick="revealInlineBlank(this)">[ ? ]</span> and helps to maintain your blood sugar level. Studies have shown that people who don’t have breakfast have a low blood sugar level and are often slow, tired, hungry and <span class="interactive-blank" data-ans="unable" onclick="revealInlineBlank(this)">[ ? ]</span> to concentrate. Surprisingly, breakfast actually plays a part in weight control. It's easier to <span class="interactive-blank" data-ans="lose" onclick="revealInlineBlank(this)">[ ? ]</span> weight if you eat in the morning rather than later in the day. Dividing the day’s calories <span class="interactive-blank" data-ans="into" onclick="revealInlineBlank(this)">[ ? ]</span> three meals helps take-off weight more efficiently than <span class="interactive-blank" data-ans="skipping" onclick="revealInlineBlank(this)">[ ? ]</span> breakfast and having two larger meals a day does.
+                    </p>
+                </div>
+                <div class="card">
+                    <h3 class="passage-title">❷ Process of Losing Weight</h3>
+                    <p class="passage-text">
+                        Losing weight is something almost every person wants to do. It is a <span class="interactive-blank" data-ans="difficult" onclick="revealInlineBlank(this)">[ ? ]</span> process that needs determination and motivation. There are many steps involved in this but the most important thing is to stick with it. The first step in losing weight is to get rid of all the <span class="interactive-blank" data-ans="junk" onclick="revealInlineBlank(this)">[ ? ]</span> food in your house, the less you see it the less you want it, and the less you want it the less you eat it. The second step is to begin eating <span class="interactive-blank" data-ans="healthily" onclick="revealInlineBlank(this)">[ ? ]</span>. In order to lose weight and keep it off, you must adapt good eating <span class="interactive-blank" data-ans="habits" onclick="revealInlineBlank(this)">[ ? ]</span>. You have to stay away from fried foods and foods that have a lot of fat. The most important step in losing weight is <span class="interactive-blank" data-ans="exercising" onclick="revealInlineBlank(this)">[ ? ]</span>. Eating healthily will only keep you from getting <span class="interactive-blank" data-ans="fat" onclick="revealInlineBlank(this)">[ ? ]</span>, but exercise is what allows you to lose weight.
+                    </p>
+                </div>
+            </div>
+
+            <!-- EXERCISE 19 -->
+            <div id="left-panel-19" class="exercise-panel">
+                <div class="card">
+                    <h3 class="passage-title">❶ Obesity and Health</h3>
+                    <p class="passage-text">
+                        Obesity is a metabolic disorder associated with excess body fat that increases the risk of health problems. Its main cause is an unhealthy diet such as eating a lot of sweets, fast food and drinking stimulants. Obesity will make you unattractive and easy to suffer from some dangerous diseases like heart disease, high blood pressure and diabetes. Overweight people should eat more green vegetables, especially foods containing a lot of fiber. They should drink enough 2 litres of water per day. Moreover, they should eat a lot in the morning, limit snacking and don't eat at night. Eat regularly to avoid hunger, because when you are hungry, you will eat a lot of energy and increase excess body fat.
+                    </p>
+                    <table class="glossary-table">
+                        <thead><tr><th>Từ vựng</th><th>Loại từ</th><th>Ý nghĩa</th></tr></thead>
+                        <tbody>
+                            <tr><td>Metabolic disorder</td><td>(n)</td><td>Rối loạn chuyển hóa</td></tr>
+                            <tr><td>Excess body fat</td><td>(n)</td><td>Mỡ thừa trên cơ thể</td></tr>
+                            <tr><td>Stimulants</td><td>(n)</td><td>Chất kích thích</td></tr>
+                            <tr><td>High blood pressure</td><td>(n)</td><td>Cao huyết áp</td></tr>
+                            <tr><td>Diabetes</td><td>(n)</td><td>Bệnh tiểu đường</td></tr>
+                        </tbody>
+                    </table>
+                </div>
+            </div>
+
+            <!-- EXERCISE 20 -->
+            <div id="left-panel-20" class="exercise-panel">
+                <div class="card">
+                    <h3 class="passage-title">❶ Balanced Diet Principles</h3>
+                    <p class="passage-text">
+                        There are two important matters in eating. First is eating enough food. If people eat too little food or wrong food, they will not have enough energy. If they eat too much, they easily get overweight. Secondly is eating the right food. It means we need to eat correct <strong>quantity</strong> of each type of food. For example, it is not good to eat too much food in a high-calorie group and too little fresh vegetables. So, how do we have a right and balanced diet?<br><br>
+                        Firstly, we need to reduce the amount of high-calorie food. Fat in that type of food may lead you to heart disease.<br><br>
+                        Secondly, you also should not eat too much sugar. You can completely get energy from other food. Eating sugar is bad for your teeth.<br><br>
+                        Thirdly, it is good to have a rich-fibre diet. We can find fibre from rice, bread, etc. <strong>It</strong> is nutrients. It can give you lots of energy, but it does not contain many calories, so you are not afraid of getting overweight when you eat a lot of fiber.
+                    </p>
+                </div>
+                <div class="card">
+                    <h3 class="passage-title">❷ The Body Needs Exercise</h3>
+                    <p class="passage-text">
+                        The body needs exercise. Exercise uses up food and keeps the body strong. It makes your heart and muscles strong. Exercise also makes you feel good. If you exercise a few times a week, you will stay healthy and happy.<br><br>
+                        Some people in America do not get enough exercise. <strong>They</strong> work in office buildings sitting in a chair all day in front of computers. They live far from their offices, and they have to drive their cars to get to work. Therefore, when they get home at night, they don’t want to exercise after work.<br><br>
+                        Today, many Americans are overweight. This causes health problems for some people. Doctors say that exercise can help people both lose weight and improve their health. So, many people are trying to get more exercise. But it takes time to change, and when people do not see a difference right away, they lose interest in exercising.
+                    </p>
+                </div>
+            </div>
+
+            <!-- EXERCISE 21 -->
+            <div id="left-panel-21" class="exercise-panel">
+                <div class="card">
+                    <h3 class="passage-title">❶ Health is Wealth</h3>
+                    <p class="passage-text">
+                        Health is the greatest asset of man. In good health, <span class="interactive-blank" data-ans="we can live, learn, play, work and realize dreams" onclick="revealInlineBlank(this)">[ ? ]</span>. A good health <span class="interactive-blank" data-ans="provides us freedom from all the sickness and diseases" onclick="revealInlineBlank(this)">[ ? ]</span>. Without good health, our only dream is to be healthy. Actually, in a busy life and polluted environment, it is very hard for everyone to maintain good health and live a healthy life. <span class="interactive-blank" data-ans="In order to maintain good health" onclick="revealInlineBlank(this)">[ ? ]</span>, we need to eat balanced food, mild daily exercises, fresh air, clean water, maintain good posture, get enough sleep and rest, maintain cleanliness, regular medical check-ups, ect. <span class="interactive-blank" data-ans="Remember that health is the greatest wealth in this world" onclick="revealInlineBlank(this)">[ ? ]</span>.
+                    </p>
+                </div>
+                <div class="card">
+                    <h3 class="passage-title">❷ Mark's Daily Habit</h3>
+                    <p class="passage-text">
+                        Mark always gets up at twelve in the morning. <span class="interactive-blank" data-ans="He does not have breakfast" onclick="revealInlineBlank(this)">[ ? ]</span>. Mark likes having hamburgers, pizza, crisps and hot dogs for lunch. He always has fizzy drinks like cola. So there are not any vegetables or fruit at home. After lunch, <span class="interactive-blank" data-ans="he takes the bus to school - 300 meters far away" onclick="revealInlineBlank(this)">[ ? ]</span>. At six o’clock, Mark goes to the bus stop and comes back home. He sits on his dad’s sofa and watches TV for three hours. <span class="interactive-blank" data-ans="When he is hungry" onclick="revealInlineBlank(this)">[ ? ]</span>, he eats lots of sweets or chocolate biscuits and he always drinks cola. He usually goes to sleep at eleven or twelve <span class="interactive-blank" data-ans="because that he likes playing computer games" onclick="revealInlineBlank(this)">[ ? ]</span>. He usually stays at home all day on weekends.
+                    </p>
+                </div>
+            </div>
+
+        </div>
+
+        <!-- BÊN PHẢI: KHU VỰC CÂU HỎI TRẮC NGHIỆM ĐỒNG BỘ -->
+        <div class="split-side right-side" id="right-questions-viewport">
+            <!-- Được render động bằng Javascript -->
+        </div>
+    </div>
+
+    <!-- MODAL TỔNG KẾT ĐIỂM SỐ -->
+    <div id="result-modal">
+        <div class="modal-content">
+            <h2 style="color: var(--primary); font-weight:900; margin-bottom: 12px;">🎉 KẾT QUẢ BÀI LÀM 🎉</h2>
+            <h1 id="modal-score" style="font-size: 3.6rem; color: var(--secondary); margin-bottom: 12px;">0/0</h1>
+            <p id="modal-eval" style="font-weight:700; font-size:1.1rem; color:#475569; margin-bottom:24px;"></p>
+            <button class="btn btn-3d-secondary" onclick="closeResultModal()">Xem lại đáp án chi tiết</button>
+        </div>
+    </div>
+
+    <script>
+        const dbQuestions = {
+            "16": [
+                { id:"16_1", ex:"Ex 16 ❶", q:"Question 1:", opts:["of","for","to","with"], correct:"of", exp:"Cấu trúc cố định: take care of (chăm sóc)." },
+                { id:"16_2", ex:"Ex 16 ❶", q:"Question 2:", opts:["obese","mental","fresh","itchy"], correct:"fresh", exp:"Dựa vào nghĩa từ vựng: fresh fruits and vegetables (rau củ quả tươi sạch)." },
+                { id:"16_3", ex:"Ex 16 ❶", q:"Question 3:", opts:["make","look","get","take"], correct:"get", exp:"Cụm từ cố định: get enough sleep (ngủ đủ giấc)." },
+                { id:"16_4", ex:"Ex 16 ❶", q:"Question 4:", opts:["strength","strong","strengthen","strongly"], correct:"strong", exp:"Sau động từ nối 'stay' cần một tính từ bổ nghĩa: stay strong (luôn khỏe mạnh)." },
+                { id:"16_5", ex:"Ex 16 ❷", q:"Question 1:", opts:["on","at","of","to"], correct:"of", exp:"Cấu trúc tính từ: to be full of energy (tràn đầy năng lượng)." },
+                { id:"16_6", ex:"Ex 16 ❷", q:"Question 2:", opts:["stomachache","healthy food","lunch box","junk food"], correct:"healthy food", exp:"Nội dung khuyên bảo sống tốt: Eat healthy food (Ăn thực phẩm lành mạnh)." },
+                { id:"16_7", ex:"Ex 16 ❷", q:"Question 3:", opts:["to stay","staying","stay","to staying"], correct:"stay", exp:"Cấu trúc giúp đỡ: help someone do/to do something. Phương án 'stay' nguyên thể hợp lý nhất." },
+                { id:"16_8", ex:"Ex 16 ❷", q:"Question 4:", opts:["start","ignore","order","cure"], correct:"start", exp:"Ý nghĩa ngữ cảnh: start your journey (bắt đầu hành trình của bạn)." }
+            ],
+            "18": [
+                { id:"18_1", ex:"Ex 18 ❶", q:"Question 1:", opts:["healthy","tasty","main","most"], correct:"most", exp:"Cấu trúc so sánh nhất: the most important meal (bữa ăn quan trọng nhất)." },
+                { id:"18_2", ex:"Ex 18 ❶", q:"Question 2:", opts:["strength","power","energy","effort"], correct:"energy", exp:"Cơ thể cần calo cho các hoạt động: calories it needs for energy (năng lượng)." },
+                { id:"18_3", ex:"Ex 18 ❶", q:"Question 3:", opts:["able","enable","unable","capable"], correct:"unable", exp:"Cấu trúc phủ định: unable to concentrate (không thể tập trung)." },
+                { id:"18_4", ex:"Ex 18 ❶", q:"Question 4:", opts:["lose","put","gain","drop"], correct:"lose", exp:"Cụm từ kiểm soát cân nặng: lose weight (giảm cân)." },
+                { id:"18_5", ex:"Ex 18 ❶", q:"Question 5:", optspx:["in","into","up","for"], correct:"into", exp:"Chia nhỏ calo thành các phần: dividing... into 3 meals." },
+                { id:"18_6", ex:"Ex 18 ❶", q:"Question 6:", opts:["skipping","making","buying","serving"], correct:"skipping", exp:"Bỏ bữa ăn sáng: skipping breakfast." },
+                { id:"18_7", ex:"Ex 18 ❷", q:"Question 1:", opts:["easy","simple","difficult","usual"], correct:"difficult", exp:"Giảm cân cần ý chí: a difficult process that needs determination." },
+                { id:"18_8", ex:"Ex 18 ❷", q:"Question 2:", opts:["delicious","junk","leftover","cold"], correct:"junk", exp:"Loại bỏ đồ ăn vặt gây hại: junk food." },
+                { id:"18_9", ex:"Ex 18 ❷", q:"Question 3:", opts:["quickly","slowly","healthily","normally"], correct:"healthily", exp:"Bắt đầu ăn uống lành mạnh: begin eating healthily." },
+                { id:"18_10", ex:"Ex 18 ❷", q:"Question 4:", opts:["style","behaviour","activities","habits"], correct:"habits", exp:"Xây dựng thói quen ăn uống tốt: adapt good eating habits." },
+                { id:"18_11", ex:"Ex 18 ❷", q:"Question 5:", opts:["exercising","running","walking","sleeping"], correct:"exercising", exp:"Mấu chốt của giảm béo: the most important step is exercising." },
+                { id:"18_12", ex:"Ex 18 ❷", q:"Question 6:", opts:["thin","bored","ill","fat"], correct:"fat", exp:"Ăn uống khoa học giúp bạn không bị béo phì: keep you from getting fat." }
+            ],
+            "19": [
+                { id:"19_1", ex:"Ex 19 ❶", q:"Câu 1 điền từ hoàn chỉnh:", opts:["health problems","dangerous diseases","excess body fat"], correct:"health problems", exp:"Trích văn bản: 'increases the risk of health problems.'" },
+                { id:"19_2", ex:"Ex 19 ❶", q:"Câu 2 điền từ hoàn chỉnh:", opts:["An unhealthy diet","Fast food","Stimulants"], correct:"An unhealthy diet", exp:"Trích văn bản: 'An unhealthy diet is the main cause of obesity.'" },
+                { id:"19_3", ex:"Ex 19 ❶", q:"Câu 3 điền cụm từ bệnh lý:", opts:["heart disease, high blood pressure","diabetes","Cả hai cụm trên"], correct:"Cả hai cụm trên", exp:"Văn bản gốc liệt kê: heart disease, high blood pressure and diabetes." },
+                { id:"19_4", ex:"Ex 19 ❶", q:"Câu 4 lượng nước uống:", opts:["1 litre","2 litres of water","3 litres"], correct:"2 litres of water", exp:"Trích dẫn: 'drink enough 2 litres of water per day.'" },
+                { id:"19_5", ex:"Ex 19 ❶", q:"Câu 5 thói quen xấu:", opts:["snacking / at night","fast food / in morning","sweets / at noon"], correct:"snacking / at night", exp:"Trích đoạn: 'limit snacking and don't eat at night.'" }
+            ],
+            "20": [
+                { id:"20_1", ex:"Ex 20 ❶", q:"Question 1: What is the main idea of the passage?", opts:["Eating enough food is important for health.","How to have a right and balanced diet.","The dangers of eating too much sugar.","Fiber is good for your health."], correct:"How to have a right and balanced diet.", exp:"Toàn bộ nội dung tập trung hướng dẫn các bước thiết lập một chế độ ăn uống cân bằng đúng cách." },
+                { id:"20_2", ex:"Ex 20 ❶", q:"Question 2: What does the word 'quantity' mean?", opts:["quality","amount","type","importance"], correct:"amount", exp:"Quantity nghĩa là số lượng, khối lượng, đồng nghĩa hoàn toàn với 'amount'." },
+                { id:"20_3", ex:"Ex 20 ❶", q:"Question 3: The word 'It' in paragraph 3 refers to ______.", opts:["Rice","Bread","Energy","Fibre"], correct:"Fibre", exp:"Đại từ 'It' thay thế cho danh từ 'fibre' (chất xơ) được nhắc ở câu trước." },
+                { id:"20_4", ex:"Ex 20 ❶", q:"Question 4: Which sentence is TRUE?", opts:["Eating too much high-calorie food is good for your heart.","You can get energy from sugar, but it's bad for your teeth.","Eating too little food will make you overweight.","Fiber contains a lot of calories, so you should eat less of it."], correct:"You can get energy from sugar, but it's bad for your teeth.", exp:"Dẫn chứng trong văn bản: 'Eating sugar is bad for your teeth. You can completely get energy from other food'." },
+                { id:"20_5", ex:"Ex 20 ❶", q:"Question 5: Which can be inferred from the passage?", opts:["A diet rich in fiber can help you manage your weight.","It's impossible to get enough energy without eating sugar.","Eating a balanced diet means avoiding all high-calorie foods.","Heart disease is only caused by eating fatty foods."], correct:"A diet rich in fiber can help you manage your weight.", exp:"Chất xơ không chứa nhiều calo nên ăn nhiều không sợ béo phì, suy ra giúp quản lý cân nặng rất tốt." },
+                { id:"20_6", ex:"Ex 20 ❷", q:"Question 1: What can be the best title?", opts:["The Importance of Exercise","Americans and Their Jobs","Healthy Eating Habits","Losing Weight Quickly"], correct:"The Importance of Exercise", exp:"Đoạn văn nhấn mạnh về vai trò và tầm quan trọng của việc luyện tập thể dục thể thao đối với cơ thể." },
+                { id:"20_7", ex:"Ex 20 ❷", q:"Question 2: The word 'strong' is closest in meaning to:", opts:["tiny","weak","powerful","soft"], correct:"powerful", exp:"Strong (khỏe mạnh, mạnh mẽ) tương đồng nghĩa với từ powerful." },
+                { id:"20_8", ex:"Ex 20 ❷", q:"Question 3: The word 'They' in line 3 refers to _______.", opts:["office buildings","computers","some people in America","cars"], correct:"some people in America", exp:"Chủ ngữ 'They' đại diện cho nhóm người Mỹ làm việc văn phòng đã nói ở câu trước." },
+                { id:"20_9", ex:"Ex 20 ❷", q:"Question 4: Which of the following is NOT true?", opts:["Exercise can make your heart and muscles strong.","Many Americans are overweight today.","Some Americans get enough exercise by driving to work.","Doctors say exercise can help improve health."], correct:"Some Americans get enough exercise by driving to work.", exp:"Lái xe đi làm không phải hình thức tập thể dục, bài viết nêu đây là lý do khiến họ lười vận động." },
+                { id:"20_10", ex:"Ex 20 ❷", q:"Question 5: Which can be inferred?", opts:["Most Americans enjoy exercising after work.","It is easy for people to change their exercise habits quickly.","Only people who work in offices need to exercise.","Lack of exercise can lead to health issues."], correct:"Lack of exercise can lead to health issues.", exp:"Thiếu vận động thể chất dẫn đến việc thừa cân béo phì và phát sinh nhiều vấn đề sức khỏe khác." }
+            ],
+            "21": [
+                { id:"21_1", ex:"Ex 21 ❶", q:"Blank (1):", opts:["we can live, learn, play, work and realize dreams","provides us freedom from all the sickness and diseases","In order to maintain good health","Remember that health is the greatest wealth in this world"], correct:"we can live, learn, play, work and realize dreams", exp:"Vị trí số 1 thích hợp diễn tả các hoạt động con người làm được khi có sức khỏe tốt." },
+                { id:"21_2", ex:"Ex 21 ❶", q:"Blank (2):", opts:["we can live, learn, play, work and realize dreams","provides us freedom from all the sickness and diseases","In order to maintain good health","Remember that health is the greatest wealth in this world"], correct:"provides us freedom from all the sickness and diseases", exp:"Sức khỏe tốt cung cấp sự tự do, giải thoát khỏi bệnh tật." },
+                { id:"21_3", ex:"Ex 21 ❶", q:"Blank (3):", opts:["we can live, learn, play, work and realize dreams","provides us freedom from all the sickness and diseases","In order to maintain good health","Remember that health is the greatest wealth in this world"], correct:"In order to maintain good health", exp:"Cụm mục đích: 'Để duy trì sức khỏe tốt, chúng ta cần ăn uống điều độ...'" },
+                { id:"21_4", ex:"Ex 21 ❶", q:"Blank (4):", opts:["we can live, learn, play, work and realize dreams","provides us freedom from all the sickness and diseases","In order to maintain good health","Remember that health is the greatest wealth in this world"], correct:"Remember that health is the greatest wealth in this world", exp:"Lời khuyên chốt kết đoạn văn: Hãy nhớ rằng sức khỏe là tài sản lớn nhất." },
+                { id:"21_5", ex:"Ex 21 ❷", q:"Blank (1):", opts:["When he is hungry","because that he likes playing computer games","He does not have breakfast","he takes the bus to school - 300 meters far away"], correct:"He does not have breakfast", exp:"Dậy lúc 12h trưa nên Mark không ăn sáng." },
+                { id:"21_6", ex:"Ex 21 ❷", q:"Blank (2):", opts:["When he is hungry","because that he likes playing computer games","He does not have breakfast","he takes the bus to school - 300 meters far away"], correct:"he takes the bus to school - 300 meters far away", exp:"Diễn tả hành động đi đến trường sau khi ăn trưa xong." },
+                { id:"21_7", ex:"Ex 21 ❷", q:"Blank (3):", opts:["When he is hungry","because that he likes playing computer games","He does not have breakfast","he takes the bus to school - 300 meters far away"], correct:"When he is hungry", exp:"Trạng ngữ chỉ điều kiện thời gian: 'Khi cậu ấy thấy đói, cậu ấy ăn bánh kẹo...'" },
+                { id:"21_8", ex:"Ex 21 ❷", q:"Blank (4):", opts:["When he is hungry","because that he likes playing computer games","He does not have breakfast","he takes the bus to school - 300 meters far away"], correct:"because that he likes playing computer games", exp:"Mệnh đề chỉ nguyên nhân thức muộn: Do cậu ấy mải chơi trò chơi máy tính." }
+            ]
+        };
+
+        let currentActiveChặng = "16";
+        let userPickedAnswers = {};
+
+        function shuffleOptions(array) {
+            for (let i = array.length - 1; i > 0; i--) {
+                const j = Math.floor(Math.random() * (i + 1));
+                [array[i], array[j]] = [array[j], array[i]];
+            }
+            return array;
+        }
+
+        function switchExercise(chặngNum) {
+            currentActiveChặng = chặngNum;
+            document.querySelectorAll('.nav-tab').forEach(tab => {
+                tab.classList.remove('active');
+                if (tab.textContent.includes(chặngNum)) tab.classList.add('active');
+            });
+
+            document.querySelectorAll('.left-side .exercise-panel').forEach(panel => {
+                panel.classList.remove('active');
+            });
+            document.getElementById(`left-panel-${chặngNum}`).classList.add('active');
+
+            renderQuestionsForChặng(chặngNum);
+        }
+
+        function renderQuestionsForChặng(chặngNum) {
+            const viewport = document.getElementById('right-questions-viewport');
+            viewport.innerHTML = "";
+
+            const listQ = dbQuestions[chặngNum];
+            if(!listQ) return;
+
+            listQ.forEach(item => {
+                const card = document.createElement('div');
+                card.className = 'card';
+
+                const randomized = shuffleOptions([...item.opts]);
+                let optsHTML = "";
+                randomized.forEach(o => {
+                    let extraClass = "";
+                    let isDisable = "";
+                    if (userPickedAnswers[item.id]) {
+                        isDisable = "style='pointer-events: none;'";
+                        if (o === item.correct) extraClass = "correct";
+                        else if (o === userPickedAnswers[item.id].selected) extraClass = "wrong";
+                    }
+                    optsHTML += `<button class="option-btn ${extraClass}" ${isDisable} onclick="evaluateUserClick(this, '${o}', '${item.correct}', '${item.id}')">${o}</button>`;
+                });
+
+                let expVisible = userPickedAnswers[item.id] ? "style='display:block;'" : "";
+
+                card.innerHTML = `
+                    <div class="question-block" id="block-${item.id}">
+                        <div class="question-header">
+                            <span class="badge-ex">${item.ex}</span>
+                            <span>${item.q}</span>
+                        </div>
+                        <div class="options-grid">${optsHTML}</div>
+                        <div class="explanation" id="exp-box-${item.id}" ${expVisible}>
+                            <strong>👩‍🏫 GIẢI THÍCH CHI TIẾT:</strong> ${item.exp}
+                        </div>
+                    </div>
+                `;
+                viewport.appendChild(card);
+            });
+        }
+
+        function toggleTranslation(id) {
+            const box = document.getElementById(id);
+            box.style.display = box.style.display === 'block' ? 'none' : 'block';
+        }
+
+        function revealInlineBlank(el) {
+            if (el.classList.contains('revealed')) return;
+            el.textContent = " " + el.getAttribute('data-ans') + " ";
+            el.classList.add('revealed');
+            triggerSynthesizedSound('correct');
+        }
+
+        const audioCtx = new (window.AudioContext || window.webkitAudioContext)();
+        function triggerSynthesizedSound(status) {
+            const osc = audioCtx.createOscillator();
+            const gain = audioCtx.createGain();
+            osc.connect(gain);
+            gain.connect(audioCtx.destination);
+
+            if (status === 'correct') {
+                osc.type = 'sine';
+                osc.frequency.setValueAtTime(523.25, audioCtx.currentTime);
+                osc.frequency.setValueAtTime(659.25, audioCtx.currentTime + 0.08);
+                gain.gain.setValueAtTime(0.2, audioCtx.currentTime);
+                gain.gain.exponentialRampToValueAtTime(0.01, audioCtx.currentTime + 0.3);
+                osc.start();
+                osc.stop(audioCtx.currentTime + 0.3);
+            } else {
+                osc.type = 'sawtooth';
+                osc.frequency.setValueAtTime(150, audioCtx.currentTime);
+                gain.gain.setValueAtTime(0.2, audioCtx.currentTime);
+                gain.gain.exponentialRampToValueAtTime(0.01, audioCtx.currentTime + 0.25);
+                osc.start();
+                osc.stop(audioCtx.currentTime + 0.25);
+            }
+        }
+
+        function executeConfettiBurst() {
+            const canvas = document.getElementById('canvas-confetti');
+            const ctx = canvas.getContext('2d');
+            canvas.width = window.innerWidth;
+            canvas.height = window.innerHeight;
+            let elements = [];
+            for (let i = 0; i < 50; i++) {
+                elements.push({
+                    x: Math.random() * canvas.width,
+                    y: Math.random() * canvas.height - canvas.height,
+                    size: Math.random() * 6 + 5,
+                    color: `hsl(${Math.random() * 360}, 90%, 60%)`
+                });
+            }
+            function anim() {
+                ctx.clearRect(0, 0, canvas.width, canvas.height);
+                let alive = false;
+                elements.forEach(p => {
+                    p.y += 6;
+                    ctx.fillStyle = p.color;
+                    ctx.fillRect(p.x, p.y, p.size, p.size);
+                    if (p.y < canvas.height) alive = true;
+                });
+                if (alive) requestAnimationFrame(anim);
+            }
+            anim();
+        }
+
+        function evaluateUserClick(btn, selectedOption, correctOption, qId) {
+            const block = document.getElementById(`block-${qId}`);
+            const siblingBtns = block.querySelectorAll('.option-btn');
+            const expBox = document.getElementById(`exp-box-${qId}`);
+
+            siblingBtns.forEach(b => b.style.pointerEvents = 'none');
+            let isRight = (selectedOption === correctOption);
+            userPickedAnswers[qId] = { selected: selectedOption, isCorrect: isRight };
+
+            if (isRight) {
+                btn.classList.add('correct');
+                triggerSynthesizedSound('correct');
+                executeConfettiBurst();
+            } else {
+                btn.classList.add('wrong');
+                triggerSynthesizedSound('wrong');
+                siblingBtns.forEach(b => {
+                    if (b.textContent.trim() === correctOption) b.classList.add('correct');
+                });
+            }
+            expBox.style.display = 'block';
+        }
+
+        let secondsLeft = 600;
+        let countdownTimer = null;
+        let isTimerActive = false;
+
+        function toggleTimer() {
+            const btn = document.getElementById('btn-timer-toggle');
+            if (!isTimerActive) {
+                isTimerActive = true;
+                btn.textContent = "TẠM DỪNG GIỜ";
+                countdownTimer = setInterval(() => {
+                    secondsLeft--;
+                    let min = Math.floor(secondsLeft / 60);
+                    let sec = secondsLeft % 60;
+                    document.getElementById('timer-display').textContent = `${min < 10 ? '0'+min : min}:${sec < 10 ? '0'+sec : sec}`;
+                    if (secondsLeft <= 0) clearInterval(countdownTimer);
+                }, 1000);
+            } else {
+                isTimerActive = false;
+                btn.textContent = "TIẾP TỤC GIỜ";
+                clearInterval(countdownTimer);
+            }
+        }
+
+        function submitExam() {
+            clearInterval(countdownTimer);
+            let totalRequired = 0;
+            let finalScore = 0;
+
+            for (let path in dbQuestions) {
+                totalRequired += dbQuestions[path].length;
+            }
+            for (let qId in userPickedAnswers) {
+                if (userPickedAnswers[qId].isCorrect === true) finalScore++;
+            }
+
+            document.getElementById('modal-score').textContent = `${finalScore}/${totalRequired}`;
+            let rating = finalScore / totalRequired >= 0.8 ? "Tuyệt vời! Con nắm vững kiến thức rất tốt." : "Con hãy xem lại lời giải chi tiết để hoàn thiện thêm nhé!";
+            document.getElementById('modal-eval').textContent = rating;
+            document.getElementById('result-modal').style.display = 'flex';
+        }
+
+        function closeResultModal() {
+            document.getElementById('result-modal').style.display = 'none';
+        }
+
+        window.onload = function() {
+            renderQuestionsForChặng("16");
+        };
+    </script>
+</body>
+</html>
